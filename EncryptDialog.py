@@ -15,7 +15,6 @@ from Shrthand import encode_message_to_binary
 def resource_path(relative_path):
     """Получает абсолютный путь к ресурсам."""
     if hasattr(sys, '_MEIPASS'):
-        # Запущено из скомпилированного файла
         return os.path.join(sys._MEIPASS, relative_path)
     return os.path.join(os.path.dirname(__file__), relative_path)
 
@@ -69,7 +68,7 @@ class EncryptDialog(QDialog):
         self.password_checkbox.stateChanged.connect(self.toggle_password_options)
         main_layout.addWidget(self.password_checkbox)
 
-        # Поле для пароля и кнопка-глаз — скрытые по умолчанию
+        # Поле для пароля и кнопка-глаз скрытые по умолчанию
         self.password_widget = QWidget()
         password_layout = QVBoxLayout()
 
@@ -218,7 +217,7 @@ class EncryptDialog(QDialog):
         if self.message_input_radio.isChecked():
             self.file_label.setText("Файл не выбран")
 
-    def generate_password(self):  # Генерация пароля (например, случайный 8-значный пароль)
+    def generate_password(self):  # Генерация пароля
         length = 8
         letters = string.ascii_letters  # Все буквы (a-z, A-Z)
         digits = string.digits  # Цифры (0-9)

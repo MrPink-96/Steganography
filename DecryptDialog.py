@@ -12,7 +12,6 @@ from Shrthand import decode_message_from_image, password_decode_message_from_ima
 def resource_path(relative_path):
     """Получает абсолютный путь к ресурсам."""
     if hasattr(sys, '_MEIPASS'):
-        # Запущено из скомпилированного файла
         return os.path.join(sys._MEIPASS, relative_path)
     return os.path.join(os.path.dirname(__file__), relative_path)
 

@@ -15,7 +15,6 @@ ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(myappid)
 def resource_path(relative_path):
     """Получает абсолютный путь к ресурсам."""
     if hasattr(sys, '_MEIPASS'):
-        # Запущено из скомпилированного файла
         return os.path.join(sys._MEIPASS, relative_path)
     return os.path.join(os.path.dirname(__file__), relative_path)
 
@@ -35,7 +34,7 @@ class CryptoApp(QMainWindow):
         self.picture.setPixmap(QPixmap(resource_path('icon/CATMAIN.jpg')))
         self.picture.setScaledContents(True)
 
-        # Создаем строку меню
+        # Строка меню
         menu_bar = self.menuBar()
 
         # Меню "Файл"
@@ -67,6 +66,7 @@ class CryptoApp(QMainWindow):
         help_menu.addAction(about_action)
         help_menu.addSeparator()
 
+        # Меню "Помощь"
         guide_action = QAction(QIcon(resource_path('icon/help.png')), "Помощь", self)
         guide_action.triggered.connect(self.show_guide_dialog)
         guide_action.setShortcut("Alt+F2")
